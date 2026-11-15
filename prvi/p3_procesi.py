@@ -242,6 +242,7 @@ def spoji_arhive(rezultati):
             if seq not in svi:                 # isti sekvenca iz vise arhiva: prvo poreklo ostaje
                 kand = Kandidat(seq, tuple(oc))
                 kand.poreklo = por
+                kand.drzac = r["id"]           # proces u cijoj je arhivi tacka
                 svi[seq] = kand
     return pareto_prvi(list(svi.values()))
  
@@ -318,7 +319,8 @@ def pretraga_p3(pocetna, B, N, k, M, lam, seme, P=4, T=1, E=1, K=5,
         "poslato": sum(r["poslato"] for r in uspesni),
         "primljeno": sum(r["primljeno"] for r in uspesni),
         "iz_drugih_procesa": sum(r["iz_drugih_procesa"] for r in uspesni),
-        "iz_drugih_u_arhivi": sum(r["iz_drugih_u_arhivi"] for r in uspesni),
+        # tacke konacne arhive koje je proces dobio od drugog procesa
+        "iz_drugih_u_arhivi": sum(1 for a in arhiva if a.poreklo not in (POCETNA_OZNAKA, a.drzac)),
         "po_procesima": uspesni,
     }
  
